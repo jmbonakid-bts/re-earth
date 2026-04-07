@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layer Stacker Simulator</title>
+    <meta name="description" content="An interactive drag-and-drop tool to build a layered water filter and test its clearness score!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+        
+        <header class="app-header">
+            <h1>Layer Stacker Simulator</h1>
+            <p>Drag the materials to build your layered filter. See how clear the water gets!</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Sidebar: Available Materials -->
+            <section class="materials-panel glass-panel">
+                <h2>Materials</h2>
+                <p class="subtitle">Drag these into the cup!</p>
+                <div class="materials-list" id="materials-list">
+                    <!-- Draggable elements dynamically created here -->
+                    <div class="material-item" draggable="true" data-material="rocks" style="--base-color: #7f8c8d;">
+                        <span class="icon">🪨</span> Rocks
+                    </div>
+                    <div class="material-item" draggable="true" data-material="sand" style="--base-color: #f39c12;">
+                        <span class="icon">🏜️</span> Sand
+                    </div>
+                    <div class="material-item" draggable="true" data-material="soil" style="--base-color: #8e44ad;">
+                        <span class="icon">🪴</span> Soil
+                    </div>
+                    <div class="material-item" draggable="true" data-material="grass" style="--base-color: #2ecc71;">
+                        <span class="icon">🌿</span> Grass
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Area: The Cup Simulator -->
+            <section class="simulator-panel panel-container">
+                <div class="controls glass-panel">
+                    <button id="pour-water-btn" class="primary-btn pulse-glow">💧 Pour Water</button>
+                    <button id="reset-btn" class="secondary-btn">↻ Reset Filter</button>
+                </div>
+
+                <div class="cup-container">
+                    <div class="water-source" id="water-source"></div>
+                    <div class="cup" id="cup" tabindex="0" aria-label="Water filter cup dropzone">
+                        <div class="pour-animation-container">
+                            <div class="water-pour" id="water-pour"></div>
+                        </div>
+                        <div class="layers-container" id="layers-container">
+                            <!-- Layers dropped in here -->
+                            <div class="empty-state">Drop materials here <br>(3 max)</div>
+                        </div>
+                    </div>
+                    <div class="filter-output" id="filter-output">
+                        <div class="output-water droplets"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Panel -->
+            <section class="results-panel glass-panel">
+                <h2>Clearness Score</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="score-value">--</span>
+                    </div>
+                    <p id="score-message">Build a filter to see your score!</p>
+                </div>
+                <div class="hint-box">
+                    <strong>Tip:</strong> Think about the scientific purpose of each material. Larger particles should be blocked before finer ones!
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
